@@ -1,0 +1,30 @@
+﻿@model MvcExampleP33.Models.Dto.UserDto
+@{
+    ViewData["Title"] = "User Profile: " + Model.Email;
+}
+
+<div class="profile-grid">
+    <div class="profile-card">
+        <h3 class="title-serif">Профиль</h3>
+        <div class="profile-meta">Ваш текущий аккаунт</div>
+        <p class="mt-3"><strong>Email:</strong> @Model.Email</p>
+    </div>
+
+    <div class="profile-card">
+        <h3 class="title-serif">Роли пользователя</h3>
+        <div class="profile-meta">Доступы и права в системе</div>
+        <div class="mt-3">
+            @foreach (var role in Model.Roles)
+            {
+                await Html.RenderPartialAsync("Components/RoleBadge", role);
+            }
+        </div>
+    </div>
+
+    <div class="profile-card" id="reset-password-content">
+        <h3 class="title-serif">Смена пароля</h3>
+        <div class="profile-meta">Рекомендуем обновлять пароль регулярно</div>
+        <p class="mt-3">Перейдите на страницу смены пароля и подтвердите текущие данные.</p>
+        <a asp-action="ResetPassword" class="btn btn-primary profile-cta">Перейти к смене пароля</a>
+    </div>
+</div>

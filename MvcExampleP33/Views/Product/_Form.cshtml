@@ -1,0 +1,30 @@
+﻿@model ProductForm
+@{
+    var categories = ViewData["Categories"] as List<Category>;
+    var categoryOptions = new SelectList(categories, "Id", "Title");
+}
+
+<form method="post" enctype="multipart/form-data" class="card">
+    <div class="card-body">
+
+        <input asp-for="Title" class="form-control mb-2" />
+        <textarea asp-for="Description" class="form-control mb-2"></textarea>
+        <input asp-for="Price" class="form-control mb-2" />
+
+        <select asp-for="CategoryId"
+                asp-items="categoryOptions"
+                class="form-control mb-2">
+            <option value="">-- Виберіть категорію --</option>
+        </select>
+
+        <input asp-for="Images"
+               type="file"
+               multiple
+               accept=".jpg,.jpeg,.png"
+               class="form-control mb-3" />
+
+        <button type="submit" class="btn btn-primary">
+            @ViewData["SaveButtonTitle"]
+        </button>
+    </div>
+</form>

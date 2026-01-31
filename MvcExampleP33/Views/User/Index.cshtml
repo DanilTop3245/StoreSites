@@ -1,0 +1,58 @@
+﻿@using System.Security.Claims
+@model IEnumerable<MvcExampleP33.Models.Dto.UserDto>
+@{
+    ViewData["Title"] = "Користувачі";
+    var currentUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+}
+
+<h1 class="text-center mb-4">Список користувачів</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ІД</th>
+            <th>Email</th>
+            <th>Ролі</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.Email</td>
+                <td>
+                    @foreach (var role in user.Roles)
+                    {
+                        await Html.RenderPartialAsync("Components/RoleBadge", role);
+                    }
+                </td>
+                <td>
+                    @if (user.Id.ToString() != currentUserId)
+                    {
+                        <a class="btn btn-sm btn-secondary"
+                           asp-controller="User"
+                           asp-action="Roles"
+                           asp-route-id="@user.Id">
+                            Управлять ролями
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Нельзя менять себе</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

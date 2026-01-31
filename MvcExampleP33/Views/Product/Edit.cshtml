@@ -1,0 +1,21 @@
+﻿@model ProductForm
+@{
+    ViewData["Title"] = "Редагування продукту";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.Images != null)
+{
+    <div class="mb-3">
+        @foreach (var img in ViewBag.Images)
+        {
+            <img src="@img.Src" style="width:80px;margin-right:5px" />
+        }
+    </div>
+}
+
+@await Html.PartialAsync("_Form", Model, new ViewDataDictionary(ViewData)
+{
+    { "SaveButtonTitle", "Зберігти" }
+})
